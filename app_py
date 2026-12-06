@@ -1,25 +1,20 @@
-name: Build EXE
 
-on:
-  push:
-    branches: [ main, master ]
-  workflow_dispatch:
+import tkinter as tk
+import random
 
-jobs:
-  build:
-    runs-on: windows-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-      - name: Install PyInstaller
-        run: pip install pyinstaller
-      - name: Build EXE
-        run: pyinstaller --onefile --noconsole --name "MyOriginalApp" app.py
-      - name: Upload EXE
-        uses: actions/upload-artifact@v4
-        with:
-          name: MyOriginalApp-EXE
-          path: dist/MyOriginalApp.exe
+def omikuji():
+    res = random.choice(["大吉！最高！", "中吉！いいことあるかも", "小吉！まあまあ", "吉！ふつうが一番"])
+    lbl.config(text=res)
+
+root = tk.Tk()
+root.title("はじめての自作アプリ")
+root.geometry("320x200")
+root.configure(bg="#222222")
+
+lbl = tk.Label(root, text="ボタンを押してね！", font=("Meiryo", 14, "bold"), bg="#222222", fg="#00ffcc")
+lbl.pack(pady=30)
+
+btn = tk.Button(root, text="おみくじを引く", font=("Meiryo", 12), bg="#00ffcc", fg="#000000", command=omikuji)
+btn.pack(pady=10)
+
+root.mainloop()
